@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AEO Specialist Workflows — Journey Map</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'DM Sans', 'Helvetica Neue', sans-serif; background: #F8F8F6; }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+  button { font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useRef, useEffect } = React;
+
+const WORKFLOWS = [
+  {
+    id: 1,
+    name: "Brand Visibility Health Check",
+    short: "Health Check",
+    icon: "\u25C9",
+    color: "#1B6B4A",
+    trigger: "Weekly/fortnightly scheduled review",
+    question: "How visible is my brand in AI answers this period vs last?",
+    steps: [
+      { title: "Review mention share", desc: "Check brand citation rate across ChatGPT, Perplexity, Gemini, Claude by prompt group" },
+      { title: "Identify shifting prompt groups", desc: "Which prompt themes gained or lost brand citations?" },
+      { title: "Check competitor movement", desc: "Did a competitor gain what I lost, or did engine behaviour change?" },
+      { title: "Prioritise next action", desc: "Rank prompt groups by negative movement \u00D7 business value" },
+    ],
+    decisions: ["Stable \u2014 monitor", "Prompt group declining \u2014 investigate (\u2192 WF3)", "Competitor gaining \u2014 analyse (\u2192 WF2)", "Untapped prompts found (\u2192 WF4)"],
+    actions: ["Flag declining groups", "Brief content team", "Add competitors to watchlist", "Share health summary"],
+    outcome: "Clear picture of brand health with prioritised next steps",
+    linksTo: [2, 3, 4],
+  },
+  {
+    id: 2,
+    name: "Competitive Displacement",
+    short: "Competitor Analysis",
+    icon: "\u2B21",
+    color: "#8B3A62",
+    trigger: "Competitor cited where brand used to appear",
+    question: "Why is a competitor being cited instead of us?",
+    steps: [
+      { title: "Identify displaced prompts", desc: "Which prompts now cite the competitor instead of the brand?" },
+      { title: "Examine cited sources", desc: "What URLs and content types is the engine using for the competitor?" },
+      { title: "Compare content footprint", desc: "Where are the gaps \u2014 coverage, quality, or authority?" },
+      { title: "Assess effort to close gap", desc: "Quick win (update content) or long play (build authority)?" },
+    ],
+    decisions: ["Better owned content needed", "Third-party endorsement gap", "Existing content outdated", "Gap too large \u2014 add to quarterly plan"],
+    actions: ["Brief content team with competitor examples", "Create targeted content", "Improve structured data", "Initiate PR/outreach"],
+    outcome: "Understand why competitor is cited + concrete plan to close gaps",
+    linksTo: [4, 6],
+  },
+  {
+    id: 3,
+    name: "Sudden Drop Diagnosis",
+    short: "Drop Diagnosis",
+    icon: "\u25BD",
+    color: "#B85C2F",
+    trigger: "Significant sudden decline in brand mentions",
+    question: "Why did visibility suddenly drop \u2014 and can I fix it?",
+    steps: [
+      { title: "Isolate the scope", desc: "All engines or one? All prompt groups or specific topics?" },
+      { title: "Check engine changes", desc: "Model update? Retrieval behaviour change? Others affected?" },
+      { title: "Check brand-side changes", desc: "Content edits, URL changes, robots.txt, technical SEO?" },
+      { title: "Check competitive displacement", desc: "Did a competitor fill the gap, or are answers going generic?" },
+      { title: "Determine response", desc: "Wait and monitor, fix immediately, or strategic response?" },
+    ],
+    decisions: ["Engine update \u2014 monitor for recovery", "Brand-side technical issue \u2014 fix now", "Content lost citation strength \u2014 revert/improve", "Competitor displaced (\u2192 WF2)"],
+    actions: ["Revert harmful change", "Fix crawlability/indexing", "Set monitoring window", "Brief stakeholders on root cause"],
+    outcome: "Root cause diagnosed + appropriate response taken",
+    linksTo: [2],
+  },
+  {
+    id: 4,
+    name: "Content Opportunity Discovery",
+    short: "Opportunity Discovery",
+    icon: "\u25C8",
+    color: "#2E5FA1",
+    trigger: "Proactive planning or post-competitive review",
+    question: "Where can I earn new citations with the right content?",
+    steps: [
+      { title: "Explore prompt landscape", desc: "What are users asking about my category beyond what I track?" },
+      { title: "Filter for high-value gaps", desc: "Business relevance \u00D7 competitive weakness = opportunity" },
+      { title: "Analyse current citations", desc: "What format, structure, authority level earns citations today?" },
+      { title: "Build content brief", desc: "Specific requirements: structure, data, schema, freshness" },
+    ],
+    decisions: ["Weak competition \u2014 create content now", "Needs authoritative asset \u2014 invest in long-form", "Crowded space \u2014 deprioritise", "Existing content not cited \u2014 restructure"],
+    actions: ["Create content briefs", "Commission new assets", "Update existing content for AI readability", "Add prompt groups to monitoring"],
+    outcome: "High-value prompt themes identified with actionable content briefs",
+    linksTo: [6],
+  },
+  {
+    id: 5,
+    name: "Brand Authority & Sentiment",
+    short: "Sentiment Audit",
+    icon: "\u25CE",
+    color: "#6B4C9A",
+    trigger: "Stakeholder asks \u2018how do AI assistants describe us?\u2019",
+    question: "How are engines framing my brand \u2014 and is it accurate?",
+    steps: [
+      { title: "Review brand descriptions", desc: "What language and framing does each engine use for the brand?" },
+      { title: "Compare against competitors", desc: "Do competitors get stronger endorsements or better positioning?" },
+      { title: "Trace framing to sources", desc: "Which URLs drive the engine\u2019s characterisation? Owned or third-party?" },
+      { title: "Decide corrective action", desc: "Content issue, PR issue, structured data issue, or escalation?" },
+    ],
+    decisions: ["Framing accurate + positive \u2014 monitor", "Neutral but competitors stronger \u2014 create authoritative content", "Inaccurate claims \u2014 correct at source", "Outdated content driving framing \u2014 refresh"],
+    actions: ["Update core brand pages", "Create counter-narrative content", "Pursue earned media", "Brief brand/comms team", "Add sentiment to monitoring"],
+    outcome: "Understand engine perception + steps to improve brand representation",
+    linksTo: [2, 4],
+  },
+  {
+    id: 6,
+    name: "Prompt Strategy & Targeting",
+    short: "Prompt Strategy",
+    icon: "\u2B22",
+    color: "#2A7B7B",
+    trigger: "Strategic planning \u2014 often follows Health Check or Opportunity Discovery",
+    question: "Which prompt types matter most, and how do I win them?",
+    steps: [
+      { title: "Map prompts to outcomes", desc: "Recommendation, comparison, category, brand queries \u2014 which drive value?" },
+      { title: "Assess performance per type", desc: "Stronghold, Opportunity, or At Risk per prompt type?" },
+      { title: "Understand citation drivers", desc: "What content format earns citations in each prompt type?" },
+      { title: "Build targeting plan", desc: "What to create first, what to restructure, what to calendar" },
+    ],
+    decisions: ["Strongholds \u2014 maintain with updates", "At-risk \u2014 prioritise improvement", "Opportunities \u2014 create new content", "Low-value \u2014 deprioritise"],
+    actions: ["Create prompt-specific content", "Build comparison pages", "Develop category guides", "Update structured data", "Set up prompt monitoring"],
+    outcome: "Prompt targeting strategy aligned to business outcomes",
+    linksTo: [1],
+  },
+];
+
+const PHASE_COLORS = ["#94A3B8", "#64748B", "#475569", "#334155", "#1E293B"];
+
+function WorkflowCard({ wf, isSelected, onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      style={{
+        display: "flex", alignItems: "center", gap: 12,
+        padding: "12px 16px", borderRadius: 10,
+        border: isSelected ? `2px solid ${wf.color}` : "2px solid transparent",
+        background: isSelected ? `${wf.color}0D` : "#FAFAF9",
+        cursor: "pointer", width: "100%", textAlign: "left",
+        transition: "all 0.2s ease",
+        boxShadow: isSelected ? `0 2px 12px ${wf.color}20` : "none",
+      }}
+    >
+      <span style={{
+        fontSize: 22, lineHeight: 1, color: wf.color,
+        width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center",
+        background: `${wf.color}12`, borderRadius: 8,
+      }}>{wf.icon}</span>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{
+          fontSize: 13, fontWeight: 600, color: isSelected ? wf.color : "#1E293B",
+          letterSpacing: "0.01em",
+        }}>{wf.short}</div>
+        <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          {wf.trigger}
+        </div>
+      </div>
+      <span style={{
+        fontSize: 11, fontWeight: 700, color: wf.color, opacity: 0.5,
+        fontFamily: "'JetBrains Mono', monospace",
+      }}>
+        {String(wf.id).padStart(2, "0")}
+      </span>
+    </button>
+  );
+}
+
+function PhaseNode({ label, color, children, isLast }) {
+  return (
+    <div style={{ display: "flex", gap: 0, alignItems: "stretch" }}>
+      <div style={{
+        width: 120, minWidth: 120, display: "flex", flexDirection: "column",
+        alignItems: "center", justifyContent: "center", padding: "16px 8px",
+      }}>
+        <div style={{
+          fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
+          color,
+        }}>{label}</div>
+      </div>
+      <div style={{
+        flex: 1, borderLeft: `3px solid ${color}`,
+        paddingLeft: 24, paddingTop: 12, paddingBottom: isLast ? 12 : 24,
+        position: "relative",
+      }}>
+        <div style={{
+          position: "absolute", left: -7, top: 18, width: 11, height: 11,
+          borderRadius: "50%", background: color, border: "2px solid #FAFAF9",
+        }} />
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function StepCard({ step, index, accentColor }) {
+  return (
+    <div style={{
+      background: "#fff", borderRadius: 8, padding: "12px 16px",
+      marginBottom: 8, border: "1px solid #E2E8F0",
+      borderLeft: `3px solid ${accentColor}40`,
+    }}>
+      <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
+        <span style={{
+          fontSize: 10, fontWeight: 700, color: accentColor, opacity: 0.6,
+          fontFamily: "'JetBrains Mono', monospace", minWidth: 20,
+        }}>{String(index + 1).padStart(2, "0")}</span>
+        <div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: "#1E293B" }}>{step.title}</div>
+          <div style={{ fontSize: 12, color: "#64748B", marginTop: 2, lineHeight: 1.5 }}>{step.desc}</div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Tag({ text, color, variant }) {
+  const bg = variant === "action" ? `${color}15` : variant === "link" ? `${color}08` : "#F1F5F9";
+  const textColor = variant === "action" ? color : variant === "link" ? color : "#475569";
+  return (
+    <span style={{
+      display: "inline-block", fontSize: 11, lineHeight: 1.3,
+      padding: "4px 10px", borderRadius: 6, background: bg, color: textColor,
+      margin: "2px 4px 2px 0", fontWeight: variant === "link" ? 600 : 400,
+      border: variant === "link" ? `1px dashed ${color}40` : "none",
+    }}>{text}</span>
+  );
+}
+
+function App() {
+  const [selected, setSelected] = useState(0);
+  const wf = WORKFLOWS[selected];
+  const detailRef = useRef(null);
+
+  useEffect(() => {
+    if (detailRef.current) {
+      detailRef.current.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [selected]);
+
+  return (
+    <div style={{ background: "#F8F8F6", minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      {/* Header */}
+      <div style={{
+        padding: "24px 32px 20px", borderBottom: "1px solid #E2E8F0",
+        background: "#fff",
+      }}>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 12 }}>
+          <h1 style={{
+            fontSize: 20, fontWeight: 700, color: "#0F172A", margin: 0,
+            letterSpacing: "-0.02em",
+          }}>AEO Specialist Workflows</h1>
+          <span style={{
+            fontSize: 11, color: "#94A3B8", fontWeight: 500,
+            padding: "2px 8px", background: "#F1F5F9", borderRadius: 4,
+          }}>Journey Map</span>
+        </div>
+        <p style={{ fontSize: 13, color: "#64748B", margin: "6px 0 0", lineHeight: 1.5 }}>
+          Trigger \u2192 Investigation \u2192 Decision \u2192 Action \u2192 Outcome
+        </p>
+      </div>
+
+      {/* Main */}
+      <div style={{ display: "flex", flex: 1, overflow: "hidden", height: "calc(100vh - 85px)" }}>
+        {/* Left nav */}
+        <div style={{
+          width: 280, minWidth: 280, borderRight: "1px solid #E2E8F0",
+          background: "#fff", padding: "16px 12px",
+          overflowY: "auto", display: "flex", flexDirection: "column", gap: 6,
+        }}>
+          <div style={{
+            fontSize: 10, fontWeight: 700, letterSpacing: "0.08em",
+            textTransform: "uppercase", color: "#94A3B8",
+            padding: "4px 16px 8px",
+          }}>Workflows</div>
+          {WORKFLOWS.map((w, i) => (
+            <WorkflowCard key={w.id} wf={w} isSelected={i === selected} onClick={() => setSelected(i)} />
+          ))}
+
+          {/* Connection map */}
+          <div style={{
+            marginTop: 16, padding: "12px 16px", background: "#F8FAFC",
+            borderRadius: 10, border: "1px solid #E2E8F0",
+          }}>
+            <div style={{
+              fontSize: 10, fontWeight: 700, letterSpacing: "0.08em",
+              textTransform: "uppercase", color: "#94A3B8", marginBottom: 8,
+            }}>Flows into</div>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+              {wf.linksTo.map(id => {
+                const target = WORKFLOWS.find(w => w.id === id);
+                return (
+                  <button
+                    key={id}
+                    onClick={() => setSelected(WORKFLOWS.findIndex(w => w.id === id))}
+                    style={{
+                      display: "inline-flex", alignItems: "center", gap: 4,
+                      fontSize: 11, fontWeight: 600, color: target.color,
+                      background: `${target.color}10`, border: `1px dashed ${target.color}30`,
+                      borderRadius: 6, padding: "4px 10px", cursor: "pointer",
+                    }}
+                  >
+                    <span style={{ fontSize: 13 }}>{target.icon}</span>
+                    {target.short}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Right detail */}
+        <div ref={detailRef} style={{ flex: 1, overflowY: "auto", padding: "24px 32px 40px" }}>
+          {/* Workflow header */}
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
+            <div style={{
+              width: 48, height: 48, borderRadius: 12,
+              background: `${wf.color}12`, display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: 28, color: wf.color,
+            }}>{wf.icon}</div>
+            <div>
+              <div style={{
+                fontSize: 10, fontWeight: 700, letterSpacing: "0.08em",
+                textTransform: "uppercase", color: wf.color, marginBottom: 2,
+              }}>Workflow {String(wf.id).padStart(2, "0")}</div>
+              <h2 style={{ fontSize: 22, fontWeight: 700, color: "#0F172A", margin: 0, letterSpacing: "-0.02em" }}>
+                {wf.name}
+              </h2>
+            </div>
+          </div>
+
+          {/* Core question */}
+          <div style={{
+            background: "#fff", borderRadius: 10, padding: "16px 20px",
+            marginBottom: 28, borderLeft: `4px solid ${wf.color}`,
+            boxShadow: "0 1px 4px rgba(0,0,0,0.04)",
+          }}>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#94A3B8", marginBottom: 4 }}>
+              Core question
+            </div>
+            <div style={{ fontSize: 15, fontWeight: 500, color: "#1E293B", lineHeight: 1.5, fontStyle: "italic" }}>
+              "{wf.question}"
+            </div>
+          </div>
+
+          {/* Journey phases */}
+          <div style={{ background: "#fff", borderRadius: 12, padding: "20px 24px", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
+            <PhaseNode label="Trigger" color={PHASE_COLORS[0]}>
+              <div style={{ fontSize: 13, color: "#475569", lineHeight: 1.6, padding: "4px 0 8px" }}>{wf.trigger}</div>
+            </PhaseNode>
+
+            <PhaseNode label="Investigate" color={PHASE_COLORS[1]}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+                {wf.steps.map((step, i) => (
+                  <StepCard key={i} step={step} index={i} accentColor={wf.color} />
+                ))}
+              </div>
+            </PhaseNode>
+
+            <PhaseNode label="Decide" color={PHASE_COLORS[2]}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 2, padding: "4px 0" }}>
+                {wf.decisions.map((d, i) => {
+                  const hasLink = d.includes("\u2192");
+                  return <Tag key={i} text={d} color={wf.color} variant={hasLink ? "link" : "default"} />;
+                })}
+              </div>
+            </PhaseNode>
+
+            <PhaseNode label="Act" color={PHASE_COLORS[3]}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 2, padding: "4px 0" }}>
+                {wf.actions.map((a, i) => (
+                  <Tag key={i} text={a} color={wf.color} variant="action" />
+                ))}
+              </div>
+            </PhaseNode>
+
+            <PhaseNode label="Outcome" color={PHASE_COLORS[4]} isLast>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "#1E293B", lineHeight: 1.6, padding: "4px 0 8px" }}>{wf.outcome}</div>
+            </PhaseNode>
+          </div>
+
+          {/* Connected workflows */}
+          {wf.linksTo.length > 0 && (
+            <div style={{ marginTop: 20, padding: "16px 20px", background: "#fff", borderRadius: 10, boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
+              <div style={{
+                fontSize: 10, fontWeight: 700, letterSpacing: "0.08em",
+                textTransform: "uppercase", color: "#94A3B8", marginBottom: 10,
+              }}>This workflow connects to</div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                {wf.linksTo.map(id => {
+                  const target = WORKFLOWS.find(w => w.id === id);
+                  const idx = WORKFLOWS.findIndex(w => w.id === id);
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => setSelected(idx)}
+                      style={{
+                        display: "flex", alignItems: "center", gap: 10,
+                        padding: "10px 16px", borderRadius: 8,
+                        background: `${target.color}08`, border: `1px solid ${target.color}20`,
+                        cursor: "pointer", textAlign: "left",
+                        transition: "all 0.15s ease",
+                      }}
+                      onMouseOver={e => { e.currentTarget.style.background = `${target.color}15`; e.currentTarget.style.borderColor = `${target.color}40`; }}
+                      onMouseOut={e => { e.currentTarget.style.background = `${target.color}08`; e.currentTarget.style.borderColor = `${target.color}20`; }}
+                    >
+                      <span style={{ fontSize: 20, color: target.color }}>{target.icon}</span>
+                      <div>
+                        <div style={{ fontSize: 12, fontWeight: 600, color: target.color }}>{target.name}</div>
+                        <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 1 }}>{target.trigger}</div>
+                      </div>
+                      <span style={{ fontSize: 16, color: target.color, opacity: 0.4, marginLeft: 8 }}>\u2192</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
