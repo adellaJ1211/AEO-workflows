@@ -29,18 +29,27 @@ const WORKFLOWS = [
     short: "Health Check",
     icon: "\u25C9",
     color: "#1B6B4A",
-    trigger: "Weekly/fortnightly scheduled review",
+    frequency: "Very Common",
+    cadence: "Weekly or fortnightly",
+    jtbd: "Prove to leadership that the brand is present and authoritative in emerging AI search engines.",
+    trigger: "Weekly/fortnightly scheduled review \u2014 often driven by C-suite demand for LLM visibility reporting",
     question: "How visible is my brand in AI answers this period vs last?",
+    evidence: [
+      "Vodafone uses a composite performance score combining citation frequency and average position against O2, Three, and other mobile operators",
+      "Revzilla found brand citation frequency varies significantly by prompt, with complete absence in some high-value queries",
+      "Executive boards are driving this \u2014 Takeda\u2019s leadership is described as obsessed with AI; Vodafone demands comprehensive brand mention reporting",
+    ],
     steps: [
-      { title: "Review mention share", desc: "Check brand citation rate across ChatGPT, Perplexity, Gemini, Claude by prompt group" },
+      { title: "Review citation share", desc: "Check brand citation rate across ChatGPT, Perplexity, Gemini, Claude by prompt group" },
       { title: "Identify shifting prompt groups", desc: "Which prompt themes gained or lost brand citations?" },
       { title: "Check competitor movement", desc: "Did a competitor gain what I lost, or did engine behaviour change?" },
+      { title: "Benchmark against named competitors", desc: "Calculate LLM market share \u2014 citation frequency + average position vs direct competitors" },
       { title: "Prioritise next action", desc: "Rank prompt groups by negative movement \u00D7 business value" },
     ],
-    decisions: ["Stable \u2014 monitor", "Prompt group declining \u2014 investigate (\u2192 WF3)", "Competitor gaining \u2014 analyse (\u2192 WF2)", "Untapped prompts found (\u2192 WF4)"],
-    actions: ["Flag declining groups", "Brief content team", "Add competitors to watchlist", "Share health summary"],
-    outcome: "Clear picture of brand health with prioritised next steps",
-    linksTo: [2, 3, 4],
+    decisions: ["Stable \u2014 monitor", "Prompt group declining \u2014 investigate (\u2192 WF3)", "Competitor gaining \u2014 analyse (\u2192 WF2)", "Untapped prompts found (\u2192 WF4)", "Revenue attribution needed (\u2192 WF7)"],
+    actions: ["Flag declining groups", "Brief content team", "Add competitors to watchlist", "Share health summary with leadership", "Set up scheduled reporting cadence"],
+    outcome: "Clear picture of brand health with prioritised next steps and executive-ready reporting",
+    linksTo: [2, 3, 4, 7],
   },
   {
     id: 2,
@@ -48,18 +57,27 @@ const WORKFLOWS = [
     short: "Competitor Analysis",
     icon: "\u2B21",
     color: "#8B3A62",
-    trigger: "Competitor cited where brand used to appear",
+    frequency: "Very Common",
+    cadence: "Monthly or triggered by alert",
+    jtbd: "Understand why competitors are being cited instead of the brand, and build a concrete plan to close the gap.",
+    trigger: "Competitor cited where brand used to appear \u2014 or competitor dominates a high-value prompt group",
     question: "Why is a competitor being cited instead of us?",
+    evidence: [
+      "Lenovo found ChatGPT users ask different questions than traditional searchers, creating unique content gaps \u2014 Lenovo sits at position 5 vs TechRadar at #1",
+      "Customers across verticals are terrified of zero-click generative answers \u2014 they input massive prompt lists just to regain visibility",
+      "Third-party publishers (TechRadar, Trustpilot) consistently outrank brand-owned domains because LLMs favour synthesised, informative content over product pages",
+    ],
     steps: [
       { title: "Identify displaced prompts", desc: "Which prompts now cite the competitor instead of the brand?" },
       { title: "Examine cited sources", desc: "What URLs and content types is the engine using for the competitor?" },
-      { title: "Compare content footprint", desc: "Where are the gaps \u2014 coverage, quality, or authority?" },
+      { title: "Compare content footprint", desc: "Where are the gaps \u2014 coverage, quality, format, or authority?" },
+      { title: "Assess indirect routes", desc: "Can we win via third-party sites the LLM already trusts? (\u2192 WF8)" },
       { title: "Assess effort to close gap", desc: "Quick win (update content) or long play (build authority)?" },
     ],
-    decisions: ["Better owned content needed", "Third-party endorsement gap", "Existing content outdated", "Gap too large \u2014 add to quarterly plan"],
-    actions: ["Brief content team with competitor examples", "Create targeted content", "Improve structured data", "Initiate PR/outreach"],
-    outcome: "Understand why competitor is cited + concrete plan to close gaps",
-    linksTo: [4, 6],
+    decisions: ["Better owned content needed", "Third-party endorsement gap (\u2192 WF8)", "Existing content outdated", "LLM favours different format \u2014 restructure", "Gap too large \u2014 add to quarterly plan"],
+    actions: ["Brief content team with competitor examples", "Create targeted content matching cited formats", "Improve structured data", "Initiate PR/outreach", "Commission comparison/guide content"],
+    outcome: "Understand why competitor is cited + concrete plan to close gaps (owned or via proxy)",
+    linksTo: [4, 6, 8],
   },
   {
     id: 3,
@@ -67,17 +85,24 @@ const WORKFLOWS = [
     short: "Drop Diagnosis",
     icon: "\u25BD",
     color: "#B85C2F",
-    trigger: "Significant sudden decline in brand mentions",
+    frequency: "Occasional",
+    cadence: "Reactive \u2014 triggered by sudden decline",
+    jtbd: "Diagnose and respond to unexpected visibility losses before they become entrenched.",
+    trigger: "Significant sudden decline in brand mentions \u2014 often surfaced via Health Check",
     question: "Why did visibility suddenly drop \u2014 and can I fix it?",
+    evidence: [
+      "Go Outdoors lost substantial blog content during site migration, directly impacting LLM citations \u2014 with 60% of AI-driven revenue from ChatGPT, they were underprepared",
+      "Customers report massive headaches tracking LLM traffic in analytics tools due to bot activity, lack of UTMs, and dark traffic",
+    ],
     steps: [
       { title: "Isolate the scope", desc: "All engines or one? All prompt groups or specific topics?" },
       { title: "Check engine changes", desc: "Model update? Retrieval behaviour change? Others affected?" },
-      { title: "Check brand-side changes", desc: "Content edits, URL changes, robots.txt, technical SEO?" },
+      { title: "Check brand-side changes", desc: "Content edits, URL changes, robots.txt, technical SEO, site migration?" },
       { title: "Check competitive displacement", desc: "Did a competitor fill the gap, or are answers going generic?" },
       { title: "Determine response", desc: "Wait and monitor, fix immediately, or strategic response?" },
     ],
-    decisions: ["Engine update \u2014 monitor for recovery", "Brand-side technical issue \u2014 fix now", "Content lost citation strength \u2014 revert/improve", "Competitor displaced (\u2192 WF2)"],
-    actions: ["Revert harmful change", "Fix crawlability/indexing", "Set monitoring window", "Brief stakeholders on root cause"],
+    decisions: ["Engine update \u2014 monitor for recovery", "Brand-side technical issue \u2014 fix now", "Content lost citation strength \u2014 revert/improve", "Site migration impact \u2014 urgent remediation", "Competitor displaced (\u2192 WF2)"],
+    actions: ["Revert harmful change", "Fix crawlability/indexing", "Set monitoring window", "Brief stakeholders on root cause", "Restore lost content assets"],
     outcome: "Root cause diagnosed + appropriate response taken",
     linksTo: [2],
   },
@@ -87,60 +112,151 @@ const WORKFLOWS = [
     short: "Opportunity Discovery",
     icon: "\u25C8",
     color: "#2E5FA1",
-    trigger: "Proactive planning or post-competitive review",
+    frequency: "Common",
+    cadence: "Monthly or quarterly planning cycle",
+    jtbd: "Discover the specific questions and conversational prompts users are feeding to LLMs, and build content to earn citations.",
+    trigger: "Proactive planning or post-competitive review \u2014 SEO/content teams need to fill gaps",
     question: "Where can I earn new citations with the right content?",
+    evidence: [
+      "Spark (Publicis) seeks white space identification in high-intent, high-volume prompts that competitors have not yet targeted",
+      "Reclaim247 uses prompt tracking for content gap analysis \u2014 identifying questions answered by AI that the brand does not address on its website",
+      "Customers are struggling to map traditional SEO keywords to LLM prompts \u2014 conversational long-tail queries need bucketing into intent-level aggregation",
+      "Lenovo and Go Outdoors both found LLMs favour synthesised comparison tables, FAQ schema, and structured how-to guides over standard product pages \u2014 suggesting repeatable content patterns",
+    ],
     steps: [
       { title: "Explore prompt landscape", desc: "What are users asking about my category beyond what I track?" },
       { title: "Filter for high-value gaps", desc: "Business relevance \u00D7 competitive weakness = opportunity" },
       { title: "Analyse current citations", desc: "What format, structure, authority level earns citations today?" },
-      { title: "Build content brief", desc: "Specific requirements: structure, data, schema, freshness" },
+      { title: "Detect recurring citation patterns", desc: "Across won and lost prompts, what content characteristics consistently earn or lose citations? (e.g. comparison tables, FAQ schema, third-party reviews)" },
+      { title: "Match to real user intent", desc: "Are tracked prompts representative of actual conversational queries? (\u2192 WF5)" },
+      { title: "Build content brief or guidelines", desc: "Individual briefs for specific gaps + reusable content guidelines where patterns are clear" },
     ],
-    decisions: ["Weak competition \u2014 create content now", "Needs authoritative asset \u2014 invest in long-form", "Crowded space \u2014 deprioritise", "Existing content not cited \u2014 restructure"],
-    actions: ["Create content briefs", "Commission new assets", "Update existing content for AI readability", "Add prompt groups to monitoring"],
+    decisions: ["Weak competition \u2014 create content now", "Needs authoritative asset \u2014 invest in long-form", "Crowded space \u2014 deprioritise", "Existing content not cited \u2014 restructure for AI readability", "Clear citation patterns found \u2014 publish internal content guidelines", "Need better prompt coverage (\u2192 WF5)"],
+    actions: ["Create content briefs", "Commission new assets (FAQs, how-to guides, comparison pages)", "Update existing content for AI readability", "Add prompt groups to monitoring", "Brief freelancers/content teams with specific format requirements", "Publish reusable content guidelines based on citation patterns"],
     outcome: "High-value prompt themes identified with actionable content briefs",
-    linksTo: [6],
+    linksTo: [5, 6],
   },
   {
     id: 5,
+    name: "Real-User Prompt Discovery",
+    short: "Prompt Discovery",
+    icon: "\u2735",
+    color: "#0E7490",
+    frequency: "Rare but High Value",
+    cadence: "Quarterly or when prompt coverage feels stale",
+    jtbd: "Understand how real consumers are actually talking to LLMs \u2014 not just the seed prompts the brand has predefined.",
+    trigger: "Realisation that tracked prompts may not reflect actual user behaviour \u2014 often surfaces during Content Opportunity work",
+    question: "What are real users actually asking LLMs about my category?",
+    evidence: [
+      "Starbucks identified a primary gap: the inability to capture what actual users are searching within AI systems, not just predefined prompts",
+      "Customers are struggling to map traditional SEO keywords to conversational LLM prompts \u2014 behaviour differs fundamentally from Google search",
+      "The shift from keywords to intent clusters is a major theme \u2014 hundreds of varying prompts need bucketing to make data digestible for leadership",
+    ],
+    steps: [
+      { title: "Audit current prompt coverage", desc: "Are tracked prompts based on SEO keywords or actual conversational patterns?" },
+      { title: "Analyse conversational variations", desc: "How do natural-language LLM queries differ from short-tail search keywords?" },
+      { title: "Map to intent clusters", desc: "Group conversational permutations into broader intent themes" },
+      { title: "Validate against citation data", desc: "Do the new prompt clusters reveal visibility gaps not caught by existing tracking?" },
+    ],
+    decisions: ["Current prompts are representative \u2014 no action", "Significant blind spots \u2014 expand prompt groups", "New intent clusters identified \u2014 feed into Content Opportunity (\u2192 WF4)", "Need to brief leadership on search behaviour shift"],
+    actions: ["Expand prompt group coverage", "Create conversational prompt variants", "Update monitoring to include new clusters", "Brief stakeholders on SEO vs LLM search behaviour differences"],
+    outcome: "Prompt tracking reflects real user behaviour, not just repurposed SEO keywords",
+    linksTo: [4, 6],
+  },
+  {
+    id: 6,
     name: "Brand Authority & Sentiment",
     short: "Sentiment Audit",
     icon: "\u25CE",
     color: "#6B4C9A",
-    trigger: "Stakeholder asks \u2018how do AI assistants describe us?\u2019",
+    frequency: "Occasional",
+    cadence: "Quarterly or triggered by stakeholder request",
+    jtbd: "Ensure the brand is being recommended positively, not just cited neutrally or negatively.",
+    trigger: "Stakeholder asks \u2018how do AI assistants describe us?\u2019 \u2014 or competitor gets stronger endorsements",
     question: "How are engines framing my brand \u2014 and is it accurate?",
+    evidence: [
+      "SharkNinja\u2019s primary challenge is the lack of detailed sentiment analysis and citation breakdown \u2014 they need to see what themes drive positive or negative sentiment (price vs quality vs durability)",
+      "Vodafone specifically called out sentiment analysis as a key differentiator \u2014 being cited for the wrong reasons is problematic even with high visibility",
+      "Customers monitor not just whether they are mentioned but how the LLM speaks about them \u2014 categorising citations as positive, neutral, or negative",
+    ],
     steps: [
       { title: "Review brand descriptions", desc: "What language and framing does each engine use for the brand?" },
+      { title: "Break down by attribute", desc: "Which product attributes (price, quality, durability) drive positive or negative framing?" },
       { title: "Compare against competitors", desc: "Do competitors get stronger endorsements or better positioning?" },
       { title: "Trace framing to sources", desc: "Which URLs drive the engine\u2019s characterisation? Owned or third-party?" },
       { title: "Decide corrective action", desc: "Content issue, PR issue, structured data issue, or escalation?" },
     ],
-    decisions: ["Framing accurate + positive \u2014 monitor", "Neutral but competitors stronger \u2014 create authoritative content", "Inaccurate claims \u2014 correct at source", "Outdated content driving framing \u2014 refresh"],
-    actions: ["Update core brand pages", "Create counter-narrative content", "Pursue earned media", "Brief brand/comms team", "Add sentiment to monitoring"],
+    decisions: ["Framing accurate + positive \u2014 monitor", "Neutral but competitors stronger \u2014 create authoritative content", "Inaccurate claims \u2014 correct at source", "Negative sentiment on specific attributes \u2014 targeted response", "Outdated content driving framing \u2014 refresh"],
+    actions: ["Update core brand pages", "Create counter-narrative content", "Pursue earned media", "Brief brand/comms/PR/legal teams", "Add sentiment to monitoring", "Build attribute-specific content"],
     outcome: "Understand engine perception + steps to improve brand representation",
     linksTo: [2, 4],
   },
   {
-    id: 6,
-    name: "Prompt Strategy & Targeting",
-    short: "Prompt Strategy",
-    icon: "\u2B22",
-    color: "#2A7B7B",
-    trigger: "Strategic planning \u2014 often follows Health Check or Opportunity Discovery",
-    question: "Which prompt types matter most, and how do I win them?",
-    steps: [
-      { title: "Map prompts to outcomes", desc: "Recommendation, comparison, category, brand queries \u2014 which drive value?" },
-      { title: "Assess performance per type", desc: "Stronghold, Opportunity, or At Risk per prompt type?" },
-      { title: "Understand citation drivers", desc: "What content format earns citations in each prompt type?" },
-      { title: "Build targeting plan", desc: "What to create first, what to restructure, what to calendar" },
+    id: 7,
+    name: "LLM Traffic & Revenue Attribution",
+    short: "Revenue Attribution",
+    icon: "\u25A3",
+    color: "#9D174D",
+    frequency: "Common",
+    cadence: "Monthly or aligned to budget cycles",
+    jtbd: "Prove the ROI of LLM optimisation by tying ChatGPT/Perplexity mentions to actual website revenue.",
+    trigger: "Leadership asks \u2018is this actually driving revenue?\u2019 \u2014 often follows Health Check or budget cycle",
+    question: "Is LLM visibility driving bottom-line revenue, or is it just a vanity metric?",
+    evidence: [
+      "Vodafone found 96% of LLM traffic comes from ChatGPT, with orders showing 97% ChatGPT concentration \u2014 informing budget allocation across AI platforms",
+      "Go Outdoors attributes 60% of AI search revenue mix to ChatGPT citations",
+      "Attribution is a nightmare \u2014 customers report massive headaches with bot activity, lack of UTM parameters, and dark traffic in analytics tools",
     ],
-    decisions: ["Strongholds \u2014 maintain with updates", "At-risk \u2014 prioritise improvement", "Opportunities \u2014 create new content", "Low-value \u2014 deprioritise"],
-    actions: ["Create prompt-specific content", "Build comparison pages", "Develop category guides", "Update structured data", "Set up prompt monitoring"],
-    outcome: "Prompt targeting strategy aligned to business outcomes",
-    linksTo: [1],
+    steps: [
+      { title: "Filter referral traffic", desc: "Isolate traffic from ChatGPT, Perplexity, Claude, DeepSeek in analytics (Adobe/GA)" },
+      { title: "Calculate conversion metrics", desc: "Conversion rate, orders, revenue mix from each LLM referral source" },
+      { title: "Account for dark traffic", desc: "Estimate untracked LLM-influenced visits (no UTMs, bot filtering issues)" },
+      { title: "Map to visibility data", desc: "Correlate citation changes with traffic/revenue trends" },
+      { title: "Build the business case", desc: "Justify budget allocation to leadership with revenue evidence" },
+    ],
+    decisions: ["Strong ROI \u2014 increase investment", "Promising but noisy data \u2014 refine tracking", "Low conversion \u2014 LLM traffic is upper-funnel only", "Single-platform concentration risk (e.g. 96% ChatGPT) \u2014 diversify", "Cannot attribute \u2014 invest in tracking infrastructure"],
+    actions: ["Set up LLM-specific analytics segments", "Build leadership dashboard", "Create referral source breakdown report", "Propose budget reallocation based on evidence", "Implement UTM or tracking workarounds where possible"],
+    outcome: "Revenue impact quantified with evidence to defend or grow LLM optimisation budget",
+    linksTo: [1, 8],
+  },
+  {
+    id: 8,
+    name: "Affiliate & Source Authority Auditing",
+    short: "Source Auditing",
+    icon: "\u2B23",
+    color: "#B45309",
+    frequency: "Common",
+    cadence: "Quarterly or when partnership budgets are reviewed",
+    jtbd: "Identify the highest-authority third-party domains in the eyes of LLMs to guide partnership and media-buying budgets.",
+    trigger: "Brand cannot get own domain cited directly \u2014 or post-competitive review reveals third-party dominance",
+    question: "Which affiliate partners and publishers should I invest in to get cited by proxy?",
+    evidence: [
+      "Dell lacks comprehensive visibility into which domains cite them in LLM responses, limiting informed investment decisions with affiliate partners",
+      "Rtic found the top 10 cited domains show strong alignment with existing affiliate partners \u2014 used this to prioritise partnerships",
+      "Brands realise they cannot easily force their own domain into a ChatGPT response, so they shift to conquest by proxy \u2014 buying real estate on sites the LLM trusts",
+    ],
+    steps: [
+      { title: "Aggregate top cited domains", desc: "Which third-party sites are most frequently cited across high-value prompt groups?" },
+      { title: "Cross-reference with partnerships", desc: "Which cited domains overlap with existing affiliate, PR, or media relationships?" },
+      { title: "Identify gaps", desc: "Which high-authority domains are we not partnered with?" },
+      { title: "Assess investment options", desc: "Affiliate placement, sponsored content, PR outreach, or advertising on cited domains?" },
+      { title: "Build reallocation proposal", desc: "Shift budget toward partners that LLMs demonstrably favour" },
+    ],
+    decisions: ["Current partners well-aligned \u2014 maintain", "Key domains missing \u2014 initiate new partnerships", "Competitor has better proxy coverage \u2014 prioritise outreach", "Own-domain citation viable with content improvement (\u2192 WF4)", "Need to understand which attributes drive proxy selection (\u2192 WF6)"],
+    actions: ["Map cited domains to existing partnership network", "Brief partnerships/affiliates team on LLM authority data", "Propose new affiliate relationships with top-cited domains", "Reallocate media spend toward LLM-favoured publishers", "Set up ongoing monitoring of third-party citation patterns"],
+    outcome: "Partnership and media budgets aligned to domains that LLMs actually cite",
+    linksTo: [4, 6, 7],
   },
 ];
 
 const PHASE_COLORS = ["#94A3B8", "#64748B", "#475569", "#334155", "#1E293B"];
+
+const FREQ_STYLES = {
+  "Very Common": { bg: "#DCFCE7", color: "#166534" },
+  "Common": { bg: "#DBEAFE", color: "#1E40AF" },
+  "Occasional": { bg: "#FEF3C7", color: "#92400E" },
+  "Rare but High Value": { bg: "#FCE7F3", color: "#9D174D" },
+};
 
 function WorkflowCard({ wf, isSelected, onClick }) {
   return (
@@ -159,7 +275,7 @@ function WorkflowCard({ wf, isSelected, onClick }) {
       <span style={{
         fontSize: 22, lineHeight: 1, color: wf.color,
         width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center",
-        background: `${wf.color}12`, borderRadius: 8,
+        background: `${wf.color}12`, borderRadius: 8, flexShrink: 0,
       }}>{wf.icon}</span>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{
@@ -167,7 +283,7 @@ function WorkflowCard({ wf, isSelected, onClick }) {
           letterSpacing: "0.01em",
         }}>{wf.short}</div>
         <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-          {wf.trigger}
+          {wf.trigger.split("\u2014")[0].trim()}
         </div>
       </div>
       <span style={{
@@ -241,10 +357,48 @@ function Tag({ text, color, variant }) {
   );
 }
 
+function EvidenceCard({ items, color }) {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div style={{
+      background: `${color}06`, borderRadius: 10, padding: "14px 18px",
+      marginBottom: 20, border: `1px solid ${color}18`,
+    }}>
+      <button
+        onClick={() => setExpanded(!expanded)}
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "space-between",
+          width: "100%", background: "none", border: "none", cursor: "pointer",
+          padding: 0,
+        }}
+      >
+        <div style={{
+          fontSize: 10, fontWeight: 700, letterSpacing: "0.06em",
+          textTransform: "uppercase", color: color,
+        }}>Customer evidence ({items.length})</div>
+        <span style={{ fontSize: 14, color: color, transform: expanded ? "rotate(180deg)" : "none", transition: "transform 0.2s" }}>{"\u25BE"}</span>
+      </button>
+      {expanded && (
+        <div style={{ marginTop: 10, display: "flex", flexDirection: "column", gap: 8 }}>
+          {items.map((item, i) => (
+            <div key={i} style={{
+              fontSize: 12, color: "#475569", lineHeight: 1.6,
+              paddingLeft: 12, borderLeft: `2px solid ${color}30`,
+            }}>
+              {item}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function App() {
   const [selected, setSelected] = useState(0);
   const wf = WORKFLOWS[selected];
   const detailRef = useRef(null);
+  const freqStyle = FREQ_STYLES[wf.frequency] || FREQ_STYLES["Occasional"];
 
   useEffect(() => {
     if (detailRef.current) {
@@ -270,7 +424,7 @@ function App() {
           }}>Journey Map</span>
         </div>
         <p style={{ fontSize: 13, color: "#64748B", margin: "6px 0 0", lineHeight: 1.5 }}>
-          Trigger \u2192 Investigation \u2192 Decision \u2192 Action \u2192 Outcome
+          8 workflows derived from customer transcript analysis
         </p>
       </div>
 
@@ -326,27 +480,50 @@ function App() {
         {/* Right detail */}
         <div ref={detailRef} style={{ flex: 1, overflowY: "auto", padding: "24px 32px 40px" }}>
           {/* Workflow header */}
-          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
             <div style={{
               width: 48, height: 48, borderRadius: 12,
               background: `${wf.color}12`, display: "flex", alignItems: "center", justifyContent: "center",
-              fontSize: 28, color: wf.color,
+              fontSize: 28, color: wf.color, flexShrink: 0,
             }}>{wf.icon}</div>
-            <div>
-              <div style={{
-                fontSize: 10, fontWeight: 700, letterSpacing: "0.08em",
-                textTransform: "uppercase", color: wf.color, marginBottom: 2,
-              }}>Workflow {String(wf.id).padStart(2, "0")}</div>
-              <h2 style={{ fontSize: 22, fontWeight: 700, color: "#0F172A", margin: 0, letterSpacing: "-0.02em" }}>
+            <div style={{ flex: 1 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <div style={{
+                  fontSize: 10, fontWeight: 700, letterSpacing: "0.08em",
+                  textTransform: "uppercase", color: wf.color,
+                }}>Workflow {String(wf.id).padStart(2, "0")}</div>
+                <span style={{
+                  fontSize: 10, fontWeight: 600, padding: "2px 8px", borderRadius: 4,
+                  background: freqStyle.bg, color: freqStyle.color,
+                }}>{wf.frequency}</span>
+                {wf.cadence && (
+                  <span style={{
+                    fontSize: 10, fontWeight: 500, padding: "2px 8px", borderRadius: 4,
+                    background: "#F1F5F9", color: "#64748B",
+                  }}>{wf.cadence}</span>
+                )}
+              </div>
+              <h2 style={{ fontSize: 22, fontWeight: 700, color: "#0F172A", margin: "2px 0 0", letterSpacing: "-0.02em" }}>
                 {wf.name}
               </h2>
             </div>
           </div>
 
+          {/* JTBD */}
+          <div style={{
+            fontSize: 13, color: "#475569", lineHeight: 1.6,
+            marginBottom: 16, padding: "10px 16px",
+            background: "#F8FAFC", borderRadius: 8,
+            borderLeft: `3px solid ${wf.color}40`,
+          }}>
+            <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#94A3B8" }}>Job to be done </span>
+            <span style={{ display: "block", marginTop: 4 }}>{wf.jtbd}</span>
+          </div>
+
           {/* Core question */}
           <div style={{
             background: "#fff", borderRadius: 10, padding: "16px 20px",
-            marginBottom: 28, borderLeft: `4px solid ${wf.color}`,
+            marginBottom: 20, borderLeft: `4px solid ${wf.color}`,
             boxShadow: "0 1px 4px rgba(0,0,0,0.04)",
           }}>
             <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#94A3B8", marginBottom: 4 }}>
@@ -356,6 +533,11 @@ function App() {
               "{wf.question}"
             </div>
           </div>
+
+          {/* Customer evidence */}
+          {wf.evidence && wf.evidence.length > 0 && (
+            <EvidenceCard items={wf.evidence} color={wf.color} />
+          )}
 
           {/* Journey phases */}
           <div style={{ background: "#fff", borderRadius: 12, padding: "20px 24px", boxShadow: "0 1px 4px rgba(0,0,0,0.04)" }}>
@@ -421,9 +603,9 @@ function App() {
                       <span style={{ fontSize: 20, color: target.color }}>{target.icon}</span>
                       <div>
                         <div style={{ fontSize: 12, fontWeight: 600, color: target.color }}>{target.name}</div>
-                        <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 1 }}>{target.trigger}</div>
+                        <div style={{ fontSize: 11, color: "#94A3B8", marginTop: 1 }}>{target.trigger.split("\u2014")[0].trim()}</div>
                       </div>
-                      <span style={{ fontSize: 16, color: target.color, opacity: 0.4, marginLeft: 8 }}>\u2192</span>
+                      <span style={{ fontSize: 16, color: target.color, opacity: 0.4, marginLeft: 8 }}>{"\u2192"}</span>
                     </button>
                   );
                 })}
